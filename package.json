@@ -1,0 +1,17 @@
+{
+  "name": "013.0_week-esp32",
+  "version": "1.0.0",
+  "description": "arduino esp32 light bulb test over the web",
+  "license": "ISC",
+  "author": "janice vuong",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "ws": "^8.23.1"
+  }
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jan's LED Controller</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h2>Control Jan's LED bulb pins</h2>
+  <p id="status">Connecting...</p>
+
+  <div class="row">
+    <button onclick="sendCmd('1')">LED 1 ON</button>
+    <button onclick="sendCmd('1_OFF')">LED 1 OFF</button>
+  </div>
+
+  <div class="row">
+    <button onclick="sendCmd('2')">LED 2 ON</button>
+    <button onclick="sendCmd('2_OFF')">LED 2 OFF</button>
+  </div>
+
+  <div class="row">
+    <button onclick="sendCmd('3')">BOTH ON</button>
+    <button onclick="sendCmd('0')">ALL OFF</button>
+  </div>
+
+  <script>
+    const statusEl = document.getElementById("status");
+    const protocol = location.protocol === "https:" ? "wss:" : "ws:";
+    const ws = new WebSocket(`${protocol}//${location.host}`);
+
+    ws.onopen = () => { statusEl.textContent = "Connected"; };
+    ws.onclose = () => { statusEl.textContent = "Disconnected"; };
+    ws.onerror = () => { statusEl.textContent = "Connection error"; };
+
+    function sendCmd(cmd) {
+      if (ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ type: "button", action: cmd }));
+      }
+    }
+  </script>
+</body>
+</html>
